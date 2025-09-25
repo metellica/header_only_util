@@ -1,4 +1,3 @@
-#pragma once
 #ifdef _WIN32
 #define _WINSOCK_DEPRECATED_NO_WARNINGS
 #include <ws2tcpip.h>
@@ -11,21 +10,12 @@
 #include <unistd.h>
 #define CLOSESOCKET close
 #define INVALID_SOCKET -1
+#define SOCKET_ERROR -1
 #define SOCKET int
-#define SOCKLEN_T size_t
+#define SOCKLEN_T socklen_t
 #endif
 
-#include <atomic>
-#include <chrono>
-#include <cstdarg>
-#include <cstring>
-#include <ctime>
-#include <iomanip>
 #include <iostream>
-#include <mutex>
-#include <sstream>
-#include <string>
-#include <vector>
 
 #ifdef _WIN32
 class WSA_Initializer {
@@ -65,7 +55,7 @@ int main(int argc, char *argv[]) {
   char buffer[1024 * 16];
   while (true) {
     sockaddr_in client_addr;
-    int client_addr_len = sizeof(client_addr);
+    SOCKLEN_T client_addr_len = sizeof(client_addr);
     int bytes_received = recvfrom(sock, buffer, sizeof(buffer), 0,
                                   (sockaddr *)&client_addr, &client_addr_len);
     if (bytes_received == SOCKET_ERROR) {

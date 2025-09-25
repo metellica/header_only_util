@@ -4,7 +4,7 @@
 #include <ws2tcpip.h>
 #pragma comment(lib, "Ws2_32.lib")
 #define CLOSESOCKET closesocket
-#define SOCKLEN_T int
+#define SEND_LEN_T int
 #else
 #include <arpa/inet.h>
 #include <sys/socket.h>
@@ -12,19 +12,15 @@
 #define CLOSESOCKET close
 #define INVALID_SOCKET -1
 #define SOCKET int
-#define SOCKLEN_T size_t
+#define SEND_LEN_T size_t
 #endif
 
-#include <atomic>
-#include <chrono>
 #include <cstdarg>
 #include <cstring>
-#include <ctime>
 #include <iomanip>
 #include <iostream>
 #include <mutex>
 #include <sstream>
-#include <string>
 #include <vector>
 
 namespace header_only_util {
@@ -179,7 +175,7 @@ private:
     }
 
     std::string out = oss.str();
-    sendto(sock, out.c_str(), static_cast<SOCKLEN_T>(out.size()), 0,
+    sendto(sock, out.c_str(), static_cast<SEND_LEN_T>(out.size()), 0,
            (struct sockaddr *)&serverAddr, sizeof(serverAddr));
   }
 
